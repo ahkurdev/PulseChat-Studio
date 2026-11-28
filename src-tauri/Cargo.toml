@@ -1,0 +1,38 @@
+[package]
+name = "pulsechat-studio"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "pulsechat_studio_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chat-core = { path = "../crates/chat-core" }
+chat-storage = { path = "../crates/chat-storage" }
+chat-filter = { path = "../crates/chat-filter" }
+chat-audio = { path = "../crates/chat-audio" }
+chat-obs-server = { path = "../crates/chat-obs-server" }
+chat-connectors = { path = "../crates/chat-connectors" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tokio.workspace = true
+tokio-util.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+url.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+] }

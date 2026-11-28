@@ -1,0 +1,266 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --studio-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --obsidian-base: #070709;
+  --obsidian-panel: #0d0e14;
+  --obsidian-core: #131620;
+  --studio-amber: #ff6b2c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Machined Double-Bezel Surface Architecture */
+.bezel-outer {
+  padding: 4px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.bezel-inner {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #12151f 0%, #0e1017 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Scrollbar styling for Dashboard */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* GPU-safe side slide-in & slide-out choreography (transform + opacity only) */
+@keyframes pulsechat-enter-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pulsechat-enter-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pulsechat-enter-burst-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulsechat-enter-burst-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulsechat-exit-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0) scale(0.96);
+  }
+}
+
+@keyframes pulsechat-exit-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0) scale(0.96);
+  }
+}
+
+.animate-chat-left {
+  animation: pulsechat-enter-left 420ms var(--studio-spring) both;
+  will-change: transform, opacity;
+}
+
+.animate-chat-right {
+  animation: pulsechat-enter-right 420ms var(--studio-spring) both;
+  will-change: transform, opacity;
+}
+
+.animate-chat-burst-left {
+  animation: pulsechat-enter-burst-left 200ms ease-out both;
+}
+
+.animate-chat-burst-right {
+  animation: pulsechat-enter-burst-right 200ms ease-out both;
+}
+
+.animate-chat-exit-left {
+  animation: pulsechat-exit-left 280ms ease-in forwards;
+}
+
+.animate-chat-exit-right {
+  animation: pulsechat-exit-right 280ms ease-in forwards;
+}
+
+@keyframes pulsechat-splash-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pulsechat-ring-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes pulsechat-ring-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulsechat-logo-wave-draw {
+  0% {
+    stroke-dashoffset: 620;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulsechat-beacon-glow {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.splash-stage-enter {
+  animation: pulsechat-splash-enter 560ms var(--studio-spring) both;
+}
+
+.splash-ring-pulse {
+  animation: pulsechat-ring-pulse 2.2s ease-in-out infinite;
+}
+
+.splash-ring-orbit {
+  animation: pulsechat-ring-orbit 18s linear infinite;
+}
+
+.pulsechat-logo-wave {
+  stroke-dasharray: 620;
+  animation: pulsechat-logo-wave-draw 1.15s var(--studio-spring) both;
+}
+
+.pulsechat-logo-beacon {
+  animation: pulsechat-beacon-glow 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-stage-enter,
+  .splash-ring-pulse,
+  .splash-ring-orbit,
+  .pulsechat-logo-wave,
+  .pulsechat-logo-beacon {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

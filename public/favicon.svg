@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="pc-chassis" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1E2C" />
+      <stop offset="50%" stop-color="#0B0D14" />
+      <stop offset="100%" stop-color="#06070B" />
+    </linearGradient>
+    <linearGradient id="pc-rim" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30" />
+      <stop offset="50%" stop-color="#A5AFCD" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF8741" stop-opacity="0.34" />
+    </linearGradient>
+    <radialGradient id="pc-ember" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#FF6B2C" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FF6B2C" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pc-bubble" x1="112" y1="398" x2="400" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4122" />
+      <stop offset="52%" stop-color="#FF762A" />
+      <stop offset="100%" stop-color="#FFC652" />
+    </linearGradient>
+    <linearGradient id="pc-sheen" x1="256" y1="124" x2="256" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="pc-beacon" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#7BFFCA" />
+      <stop offset="55%" stop-color="#2EE59D" />
+      <stop offset="100%" stop-color="#0EA86E" />
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#pc-chassis)" stroke="url(#pc-rim)" stroke-width="5" />
+  <circle cx="256" cy="248" r="210" fill="url(#pc-ember)" />
+  <path
+    d="M168 124H344A56 56 0 0 1 400 180V304A56 56 0 0 1 344 360H218C186 360 154 387 128 396Q113 401 115 384C117 366 112 342 112 304V180A56 56 0 0 1 168 124Z"
+    fill="url(#pc-bubble)"
+  />
+  <path
+    d="M168 124H344A56 56 0 0 1 400 180V265H112V180A56 56 0 0 1 168 124Z"
+    fill="url(#pc-sheen)"
+  />
+  <polyline
+    points="148,240 180,240 198,270 228,172 262,306 296,198 318,240 364,240"
+    stroke="#FFFFFF"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="386" cy="138" r="28" fill="#0A0C12" />
+  <circle cx="386" cy="138" r="16.5" fill="url(#pc-beacon)" />
+  <circle cx="381" cy="133" r="4" fill="#E6FFF5" fill-opacity="0.82" />
+</svg>

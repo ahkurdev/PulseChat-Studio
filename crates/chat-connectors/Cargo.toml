@@ -1,0 +1,23 @@
+[package]
+name = "chat-connectors"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chat-core = { path = "../chat-core" }
+async-trait.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+url.workspace = true
+flate2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+rand = "0.9"
+uuid.workspace = true
+chrono.workspace = true

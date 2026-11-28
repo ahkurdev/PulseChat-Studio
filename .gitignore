@@ -1,0 +1,37 @@
+# Project planning doc excluded from repository
+PRD.md
+prd.md
+
+# Node / Frontend dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Rust / Tauri build artifacts & generated schemas
+target/
+src-tauri/gen/schemas/
+**/*.rs.bk
+*.pdb
+
+# Environment variables, logs & local SQLite state
+.env
+.env.*
+*.log
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

@@ -1,0 +1,19 @@
+[package]
+name = "chat-obs-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chat-core = { path = "../chat-core" }
+axum = { version = "0.8", features = ["ws"] }
+tower-http = { version = "0.6", features = ["set-header"] }
+rust-embed = "8.14"
+mime_guess = "2.0"
+tokio.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "chat-audio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chat-core = { path = "../chat-core" }
+rodio = { version = "0.19" }
+tts = "0.26"
+tokio.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
