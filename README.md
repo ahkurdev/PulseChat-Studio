@@ -1,3 +1,5 @@
+Bahasa Indonesia version: [readme.id.md](readme.id.md)
+
 <div align="center">
   <img src="public/favicon.svg" alt="PulseChat Studio Logo" width="96" height="96" />
   <h1>PulseChat Studio</h1>
@@ -7,99 +9,95 @@
 
 ---
 
-**PulseChat Studio** adalah aplikasi desktop ringkas berkecepatan tinggi untuk menyatukan live chat **YouTube**, **TikTok**, **Twitch**, dan **Kick** ke dalam satu panel kontrol broadcast dan jendela overlay transparan click-through (serta **OBS Browser Source Server** terintegrasi).
+**PulseChat Studio** is a fast, lightweight desktop app that unifies live chat from **YouTube**, **TikTok**, **Twitch**, and **Kick** into one broadcast control panel and a transparent click-through overlay window (with an integrated **OBS Browser Source Server**).
 
-Dibangun dengan workspace Rust modular (`chat-core`, `chat-connectors`, `chat-filter`, `chat-audio`, `chat-obs-server`, `chat-storage`) dan antarmuka React + TypeScript + Tailwind CSS v3 + Zustand.
+Built with a modular Rust workspace (`chat-core`, `chat-connectors`, `chat-filter`, `chat-audio`, `chat-obs-server`, `chat-storage`) and a React + TypeScript + Tailwind CSS v3 + Zustand interface.
 
-## Fitur Utama
+## Key Features
 
-- **Konektor Multi-Platform Native (Rust Async):**
+- **Native Multi-Platform Connectors (Rust Async):**
   - **Twitch** via IRC WebSocket + badge/bits/emote parsing
-  - **YouTube Live** via mode InnerTube scrape (tanpa API key) atau **YouTube Data API v3**
+  - **YouTube Live** via InnerTube scrape mode (no API key) or **YouTube Data API v3**
   - **TikTok Live** via Webcast protobuf decoder (`proto_wire`)
   - **Kick** via Pusher/WebSocket chat & event subscription
-  - **Studio Simulator** bawaan untuk menguji chat, gift, superchat, cheers, tema, dan animasi secara offline
+  - Built-in **Studio Simulator** for testing chat, gifts, superchats, cheers, themes, and animations offline
 - **Always-On-Top Click-Through Overlay & OBS Browser Source:**
-  - Jendela overlay transparan dengan toggle kunci klik tembus (`Ctrl+Shift+L`) dan Stream Mode (`F9`)
-  - Server **Axum HTTP/WebSocket** bawaan (default port `3000`, opsional auth token & mode LAN) untuk OBS Browser Source
-  - Sinkronisasi anchor pesan terbaru (`bottom-left`, `bottom-right`, `top-left`, `top-right`) tanpa terpotong di ukuran jendela kecil
-- **15 Tema Studio & Choreographed Side Motion:**
+  - Transparent overlay window with a click-through lock toggle (`Ctrl+Shift+L`) and Stream Mode (`F9`)
+  - Built-in **Axum HTTP/WebSocket** server (default port `3000`, optional auth token & LAN mode) for OBS Browser Source
+  - Latest-message anchor sync (`bottom-left`, `bottom-right`, `top-left`, `top-right`) without clipping in small windows
+- **15 Studio Themes & Choreographed Side Motion:**
   - `Obsidian`, `Minimal`, `Cyber`, `Editorial`, `Arcade`, `Frost`, `Sakura`, `Matrix`, `Vapor`, `Ink Paper`, `Prestige`, `Esports`, `Pastel`, `Tactical`, `Amethyst`
-  - Animasi masuk/keluar geser horizontal berbasis GPU (`transform` + `opacity`) dan mode `reduceMotion`
+  - GPU-based horizontal slide in/out animations (`transform` + `opacity`) and `reduceMotion` mode
 - **Filter, Rule Engine (`IF -> THEN`) & Audio/TTS:**
-  - Filter duplikat, proteksi flood, daftar kata terlarang, sembunyikan link/all-caps/bot, serta daftar user tersembunyi
-  - Visual Rule Builder untuk highlight warna donasi, auto-pin pesan ke overlay, notifikasi suara, dan pembacaan TTS native
-- **Penyimpanan Lokal & Keamanan:**
-  - Persistensi histori & statistik chat SQLite (retensi otomatis 30 hari, ekspor JSON/CSV tahan formula injection)
-  - Penyimpanan YouTube API Key aman melalui Windows Credential Manager (`keyring`)
-  - Sanitasi URL gambar/avatar `https:` dan proteksi traversal/CSP di Tauri & OBS server
+  - Duplicate filter, flood protection, banned-word list, hiding links/all-caps/bots, and hidden-user list
+  - Visual Rule Builder for donation color highlights, auto-pinning messages to the overlay, sound notifications, and native TTS reading
+- **Local Storage & Security:**
+  - SQLite chat history & statistics persistence (automatic 30-day retention, JSON/CSV export resistant to formula injection)
+  - Secure YouTube API Key storage via Windows Credential Manager (`keyring`)
+  - Image/avatar URL sanitization (`https:`) and traversal/CSP protection in Tauri & the OBS server
 
-## Arsitektur Workspace
+## Workspace Architecture
 
 ```text
 .
 ├── crates/
-│   ├── chat-core/        # Model pesan, EventBus, reconnect backoff, sanitasi, validasi AppSettings
-│   ├── chat-connectors/  # Konektor TikTok, YouTube, Twitch, Kick & Simulator
-│   ├── chat-filter/      # Filter spam/duplikat/flood & Automation Rule Engine
-│   ├── chat-audio/       # Sintesis chime notifikasi & antrean Text-to-Speech
-│   ├── chat-obs-server/  # Axum HTTP static server & WebSocket stream untuk OBS
+│   ├── chat-core/        # Message model, EventBus, reconnect backoff, sanitization, AppSettings validation
+│   ├── chat-connectors/  # TikTok, YouTube, Twitch, Kick & Simulator connectors
+│   ├── chat-filter/      # Spam/duplicate/flood filter & Automation Rule Engine
+│   ├── chat-audio/       # Notification chime synthesis & Text-to-Speech queue
+│   ├── chat-obs-server/  # Axum HTTP static server & WebSocket stream for OBS
 │   └── chat-storage/     # SQLite persistence & Windows Credential Manager secret store
 ├── src/
-│   ├── components/       # ChatMessageCard, PulseChatLogo, SplashScreen, kontrol UI
+│   ├── components/       # ChatMessageCard, PulseChatLogo, SplashScreen, UI controls
 │   ├── windows/
 │   │   ├── dashboard/    # Command Deck, PlatformDock, VirtualizedChatFeed, LivePreview, Settings, Analytics
-│   │   └── overlay/      # Jendela overlay transparan & OBS bundle view
+│   │   └── overlay/      # Transparent overlay window & OBS bundle view
 │   ├── store/            # Zustand studio state & IPC bridge listener
-│   └── i18n/             # Dukungan Bahasa Indonesia & English
-├── src-tauri/            # Host Tauri v2, system tray, global hotkeys, Win32 overlay lock
+│   └── i18n/             # Indonesian & English support
+├── src-tauri/            # Tauri v2 host, system tray, global hotkeys, Win32 overlay lock
 └── public/               # Favicon SVG
 ```
 
-## Prasyarat Pengembangan
+## Development Prerequisites
 
 - **Rust Toolchain** (stable `rustc` & `cargo`)
-- **Node.js** >= 20 & `npm`
-- **Tauri v2 Prerequisites** (pada Windows: Microsoft Edge WebView2 Runtime & Visual Studio Build Tools C++)
+- **Node.js** `>= 20` & `npm`
+- **Tauri v2 Prerequisites** (on Windows: Microsoft Edge WebView2 Runtime & Visual Studio Build Tools C++)
 
-## Menjalankan & Membuild
+## Running & Building
 
 ```bash
-# 1. Install dependensi frontend
+#1. Install frontend dependencies
 npm install
-
-# 2. Jalankan aplikasi desktop dalam mode development
+#2. Run the desktop app in development mode
 npm run tauri dev
-
-# 3. Build installer production (NSIS / bundle Tauri)
+#3. Build the desktop app (Windows)
 npm run tauri build
 ```
 
-## Pengujian & Pemeriksaan Kualitas
+## Testing & Quality Checks
 
 ```bash
-# Typecheck TypeScript & unit test Vitest
+#Typecheck TypeScript & Vitest unit tests
 npm run typecheck
 npm test
-
-# Build production bundle frontend
+#Build the frontend production bundle
 npm run build
-
-# Jalankan seluruh test workspace Rust & Clippy linter
+#Test the Rust workspace & strict lint
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-## Shortcut Default
+## Default Shortcuts
 
-| Shortcut | Fungsi |
-|---|---|
-| `F9` | Toggle Stream Mode (sembunyikan/tampilkan overlay) |
-| `Ctrl+Shift+L` | Kunci / buka kunci klik-tembus overlay |
-| `Ctrl+Shift+C` | Bersihkan feed chat & overlay |
-| `Ctrl+K` | Buka Command Palette di Dashboard |
+| Shortcut | Function |
+| --- | --- |
+| F9 | Toggle Stream Mode (hide/show overlay) |
+| Ctrl+Shift+L | Lock / unlock overlay click-through |
+| Ctrl+Shift+C | Clear chat feed & overlay |
+| Ctrl+K | Open Command Palette in Dashboard |
 
-## Author & Lisensi
+## Author & License
 
-- **Author:** [ahkurdev](https://github.com/ahkurdev)
-- **Lisensi:** MIT
+- Author: [ahkurdev](https://github.com/ahkurdev)
+- License: MIT — see the [LICENSE](LICENSE) file.
